@@ -277,6 +277,20 @@ if (is_dir($dirPath)) {
             gap: 0.5rem;
         }
 
+        .view-toggle {
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+        }
+
+        .project-view-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
         .filter-button,
         .sort-control select {
             color: var(--text-main);
@@ -296,6 +310,45 @@ if (is_dir($dirPath)) {
         .filter-button[aria-pressed="true"] {
             border-color: rgba(239, 68, 68, 0.7);
             background: rgba(220, 38, 38, 0.16);
+        }
+
+        .view-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            color: var(--text-muted);
+            background: var(--glass-bg);
+            border: 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .view-button + .view-button {
+            border-left: 1px solid var(--card-border);
+        }
+
+        .view-button svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .view-button:hover,
+        .view-button[aria-pressed="true"] {
+            color: var(--text-main);
+            background: rgba(220, 38, 38, 0.16);
+        }
+
+        .view-button:focus-visible {
+            outline: 2px solid rgba(239, 68, 68, 0.8);
+            outline-offset: -3px;
         }
 
         .sort-control {
@@ -319,6 +372,11 @@ if (is_dir($dirPath)) {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
             gap: 1rem;
+        }
+
+        .grid.list-view {
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
         }
 
         .card {
@@ -370,6 +428,13 @@ if (is_dir($dirPath)) {
             opacity: 1;
         }
 
+        .list-view .card {
+            flex-direction: row;
+            align-items: center;
+            min-height: 0;
+            gap: 1.5rem;
+        }
+
         .card-header {
             display: flex;
             justify-content: space-between;
@@ -378,6 +443,12 @@ if (is_dir($dirPath)) {
             position: relative;
             z-index: 2;
             pointer-events: none;
+        }
+
+        .list-view .card-header {
+            flex: 1;
+            align-items: center;
+            margin-bottom: 0;
         }
 
         .card-title {
@@ -418,6 +489,13 @@ if (is_dir($dirPath)) {
             position: relative;
             z-index: 2;
             pointer-events: none;
+        }
+
+        .list-view .card-footer {
+            flex-shrink: 0;
+            align-items: center;
+            border-top: 0;
+            padding-top: 0;
         }
 
         .modified-meta {
@@ -539,7 +617,15 @@ if (is_dir($dirPath)) {
             }
 
             .sort-control {
+                flex: 1;
                 justify-content: space-between;
+                min-width: 0;
+            }
+
+            .project-view-controls {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.5rem;
             }
 
             .sort-control select {
@@ -555,6 +641,15 @@ if (is_dir($dirPath)) {
             .card {
                 min-height: 116px;
                 padding: 1rem 1.1rem;
+            }
+
+            .list-view .card {
+                gap: 0.65rem;
+                padding: 0.8rem;
+            }
+
+            .list-view .card-footer {
+                gap: 0.5rem;
             }
 
             .card-actions {
@@ -614,14 +709,32 @@ if (is_dir($dirPath)) {
                 <button type="button" class="filter-button" data-git-filter="git" aria-pressed="false">Git projects</button>
                 <button type="button" class="filter-button" data-git-filter="non-git" aria-pressed="false">Non-Git projects</button>
             </div>
-            <label class="sort-control" for="projectSort">
-                Sort by
-                <select id="projectSort">
-                    <option value="name">A-Z</option>
-                    <option value="created">Created date (newest first)</option>
-                    <option value="modified" selected>Modified date (newest first)</option>
-                </select>
-            </label>
+            <div class="project-view-controls">
+                <label class="sort-control" for="projectSort">
+                    Sort by
+                    <select id="projectSort">
+                        <option value="name">A-Z</option>
+                        <option value="created">Created date (newest first)</option>
+                        <option value="modified" selected>Modified date (newest first)</option>
+                    </select>
+                </label>
+                <div class="view-toggle" role="group" aria-label="Project view">
+                    <button type="button" class="view-button" data-project-view="cards" aria-label="Grid view" aria-pressed="true">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                    </button>
+                    <button type="button" class="view-button" data-project-view="list" aria-label="List view" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M9 6h12M9 12h12M9 18h12"></path>
+                            <path d="M4 6h.01M4 12h.01M4 18h.01"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </section>
 
         <main class="grid" id="projectGrid">
@@ -671,6 +784,8 @@ if (is_dir($dirPath)) {
         const searchInput = document.getElementById('projectSearch');
         const cards = document.querySelectorAll('#projectGrid .card');
         const gitFilterButtons = document.querySelectorAll('[data-git-filter]');
+        const viewButtons = document.querySelectorAll('[data-project-view]');
+        const projectGrid = document.getElementById('projectGrid');
         const sortSelect = document.getElementById('projectSort');
         const themeToggle = document.getElementById('themeToggle');
         let gitFilter = 'all';
@@ -695,6 +810,41 @@ if (is_dir($dirPath)) {
         themeToggle.addEventListener('click', () => {
             const currentTheme = document.documentElement.dataset.theme || 'dark';
             setTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+        });
+
+        function setProjectView(view, savePreference) {
+            projectGrid.classList.toggle('list-view', view === 'list');
+            viewButtons.forEach(button => {
+                button.setAttribute(
+                    'aria-pressed',
+                    button.getAttribute('data-project-view') === view ? 'true' : 'false'
+                );
+            });
+
+            if (savePreference) {
+                try {
+                    localStorage.setItem('workspace-project-view', view);
+                } catch (error) {
+                    console.error('Unable to save the project view preference.', error);
+                }
+            }
+        }
+
+        let savedProjectView = 'cards';
+        try {
+            const storedProjectView = localStorage.getItem('workspace-project-view');
+            if (storedProjectView === 'cards' || storedProjectView === 'list') {
+                savedProjectView = storedProjectView;
+            }
+        } catch (error) {
+            console.error('Unable to load the project view preference.', error);
+        }
+        setProjectView(savedProjectView, false);
+
+        viewButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                setProjectView(button.getAttribute('data-project-view'), true);
+            });
         });
 
         function updateProjects() {

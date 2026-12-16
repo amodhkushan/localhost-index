@@ -256,6 +256,18 @@ if (is_dir($dirPath)) {
             white-space: nowrap;
         }
 
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .nav-link:hover {
             color: var(--text-main);
             background: var(--nav-hover-bg);
@@ -698,7 +710,7 @@ if (is_dir($dirPath)) {
                 </div>
                 <a href="/phpmyadmin" target="_blank" class="nav-link">phpMyAdmin</a>
                 <a href="/dashboard" target="_blank" class="nav-link">XAMPP</a>
-                <button type="button" class="nav-link theme-toggle" id="themeToggle" aria-label="Switch to light mode">
+                <button type="button" class="nav-link theme-toggle" id="themeToggle">
                     Switch to light mode
                 </button>
             </div>
@@ -719,7 +731,8 @@ if (is_dir($dirPath)) {
                     </select>
                 </label>
                 <div class="view-toggle" role="group" aria-label="Project view">
-                    <button type="button" class="view-button" data-project-view="cards" aria-label="Grid view" aria-pressed="true">
+                    <button type="button" class="view-button" data-project-view="cards" aria-pressed="true">
+                        <span class="visually-hidden">Grid view</span>
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
                             <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -727,7 +740,8 @@ if (is_dir($dirPath)) {
                             <rect x="14" y="14" width="7" height="7" rx="1"></rect>
                         </svg>
                     </button>
-                    <button type="button" class="view-button" data-project-view="list" aria-label="List view" aria-pressed="false">
+                    <button type="button" class="view-button" data-project-view="list" aria-pressed="false">
+                        <span class="visually-hidden">List view</span>
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="M9 6h12M9 12h12M9 18h12"></path>
                             <path d="M4 6h.01M4 12h.01M4 18h.01"></path>
@@ -795,7 +809,6 @@ if (is_dir($dirPath)) {
             const nextTheme = theme === 'light' ? 'dark' : 'light';
             const label = 'Switch to ' + nextTheme + ' mode';
             themeToggle.textContent = label;
-            themeToggle.setAttribute('aria-label', label);
 
             if (savePreference) {
                 try {
